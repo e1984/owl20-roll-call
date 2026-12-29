@@ -26,7 +26,7 @@ export function StatusDrawer({ connected, notices, onDismiss, onClose }: { conne
           <a className="link-btn inline-block" href="https://owl20.uberdragon.org/player-setup.html" target="_blank" rel="noreferrer">Full setup guide</a>
         </>
       )}
-      {connected && !notices.length && <p className="text-muted">Nothing needs your attention.</p>}
+      {connected && <p className="text-muted">Leveled up, or is your subclass missing? Reload your character sheet, then open its Features &amp; Traits tab once.</p>}
       {notices.map((n) => (
         <div key={n} className="tone flex items-start gap-2 rounded-lg border p-2" style={{ '--tone': n === 'stays-home' ? 'var(--bad)' : 'var(--secret)' } as React.CSSProperties}>
           <div className="flex-1"><p className="font-semibold">{WORDS[n][0]}</p><p className="mt-0.5 text-ink">{WORDS[n][1]}</p></div>

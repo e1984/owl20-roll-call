@@ -193,9 +193,33 @@ try {
   await expectRows(tab, 'slow start still works', (r) => r[0] === 'Death Saving Throw NAT 20 20');
   step('the same roll from two tabs shows once, and an early roll isn’t lost');
 
+  // Leveling up, and names too long for the panel
+  const sheet = (classes, features, race = 'Tabaxi', level = String(Object.values(classes).reduce((x, l) => x + +l, 0))) => ({ request: { ...cases.skill.request, character: { ...cases.skill.request.character, level, race, classes, 'class-features': features } } });
+  await fade.btn('Display settings').click();
+  await fade.f.getByRole('button', { name: 'Compact' }).click();
+  await fade.btn('Done').click();
+  await fade.roll('skill', sheet({ Cleric: '6' }, ['Blessing of the Trickster']));
+  const headings = () => fade.f.getByRole('heading', { level: 2 }).filter({ hasText: 'Fade' }).allInnerTexts();
+  await until('level and subclass', async () => (await headings())[0]?.includes('Lvl 6 Tabaxi Trickery Cleric'));
+  assert.ok((await headings()).every((h) => /6 (Tabaxi )?Trickery (Cleric|Clr)/.test(h)), `older headings follow: ${JSON.stringify(await headings())}`);
+  await fade.roll('skillWhisper', { character: 'Bartholomew Thistlewick', ...sheet({ Rogue: '7' }, ['Mage Hand Legerdemain'], 'Half-Elf') });
+  await fade.roll('skill', { character: 'Sir Reginald Fluffington III', ...sheet({ Fighter: '3', Rogue: '4' }, ['Improved Critical', 'Fast Hands'], 'Mountain Dwarf') });
+  await fade.roll('save', { character: 'Grog', ...sheet({ Barbarian: '5' }, ['Path of the Berserker', 'Frenzy'], 'Goliath') });
+  await until('all in', () => fade.f.getByRole('heading', { name: 'Grog' }).count());
+  for (const size of ['Compact', 'Cozy', 'Mini']) {
+    await fade.btn('Display settings').click();
+    await fade.f.getByRole('button', { name: size, exact: true }).click();
+    await fade.btn('Done').click();
+    await fade.page.waitForTimeout(150);
+    const cut = await fade.f.locator('h2 [title] > span').evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth).map((e) => e.textContent));
+    assert.deepEqual(cut, [], `${size} cuts text off`);
+    await fade.shot(`names-${size.toLowerCase()}`);
+  }
+  step('headings follow a level-up, show the subclass and shorten long names to fit');
+
   // A very full log has to travel in several pieces
   for (let i = 0; i < 12; i++) await moss.roll('spellSave', { character: `C${i}`, description: `${i} ${'word '.repeat(900)}` });
-  await expectRows(moss, 'all there', (r) => r.length >= 12 + n0 - 2);
+  await until('all there', () => moss.f.getByRole('heading', { name: 'C11' }).count());
   const full = (await moss.rows()).length;
   await moss.enter();
   await expectRows(moss, 'big log reloads whole', (r) => r.length === full);

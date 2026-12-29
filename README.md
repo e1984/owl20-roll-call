@@ -5,6 +5,7 @@
 A compact log of your table's D&D Beyond rolls for [Owlbear Rodeo](https://www.owlbear.rodeo). It takes the place of the Owl20 panel in the room and uses the same browser extensions.
 
 - One row per roll, with the attack and its damage side by side
+- Level, race, class and subclass beside each name, read from the character sheet and shortened to fit
 - Matches Owlbear's dark and light themes
 - Mini, compact and cozy sizes
 - Click a row for its dice and full spell text
@@ -36,6 +37,7 @@ The panel says **Live** once it hears from Beyond20. Until then it says **Listen
 
 ## Good to know
 
+- **After leveling up,** reload the character sheet, then open its **Features & Traits** tab once. Beyond20 reads the level and class when the sheet loads, and the subclass from that tab. The next roll updates every heading for that character. On older characters the subclass is worked out from their features, so a homebrew one may not show.
 - **Whispers** show only for the roller and the GM. Owlbear can't send to just one person, so a whisper does reach every browser and is dropped there. Someone skilled with developer tools could find it, so don't rely on this for real secrets.
 - **Hidden monster names** are removed before anything is sent.
 - **Clearing** the log clears only yours. It's kept in your browser for up to 12 hours and holds the last 100 rolls.

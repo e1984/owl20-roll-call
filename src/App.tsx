@@ -3,6 +3,7 @@ import OBR from '@owlbear-rodeo/sdk';
 import { Dices, Maximize2, Minimize2, SlidersHorizontal, Trash2 } from 'lucide-react';
 import { art } from './art';
 import type { Notice } from './bridge';
+import { GroupHeading } from './components/GroupHeading';
 import { RollRow } from './components/RollRow';
 import { SettingsDrawer } from './components/SettingsDrawer';
 import { StatusDrawer } from './components/StatusDrawer';
@@ -16,8 +17,7 @@ const url = (file?: string) => (file ? `url("${file}")` : 'none');
 const HEADER_ART = { '--header-dark': url(art.headerDark), '--header-light': url(art.headerLight) } as CSSProperties;
 const DISMISSED = `${ID}/dismissed`;
 const dismissedBefore = (): Notice[] => { try { const d = JSON.parse(localStorage.getItem(DISMISSED) ?? '[]'); return Array.isArray(d) ? d : []; } catch { return []; } };
-const initials = (name: string) => (name.match(/[\p{L}\p{N}]+/gu) ?? ['?']).slice(0, 2).map((w, _, all) => w.slice(0, all.length > 1 ? 1 : 2)).join('').toUpperCase();
-const clock = (at: number) => new Date(at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+const person = (e: Entry) => `${e.by} ${e.character}`;
 
 export function App() {
   const { log, status, clear, undo } = useLog();
@@ -37,6 +37,8 @@ export function App() {
   useEffect(() => { if (!canUndo) return; const t = setTimeout(() => setCanUndo(false), 8000); return () => clearTimeout(t); }, [canUndo]);
 
   const groups = useMemo(() => arrange(log, { pair: prefs.pair, group: prefs.group, filter: mini ? 'all' : filter }), [log, prefs.pair, prefs.group, filter, mini]);
+  // A character's newest roll has their newest details, so a level-up updates every heading
+  const people = useMemo(() => new Map(log.flatMap((e) => (e.who ? [[person(e), e.who] as const] : []))), [log]);
   const shown: Entry[][] = mini ? groups.slice(0, 1).map((g) => g.slice(0, 1)) : groups;
   const count = groups.reduce((n, g) => n + g.length, 0);
   const notices = status.notices.filter((n) => !dismissed.includes(n));
@@ -85,13 +87,7 @@ export function App() {
           return (
             // Keyed by its oldest roll, which stays put as new ones join on top
             <section key={mini ? 'mini' : group.at(-1)!.id} aria-label={first.character} className="border border-line bg-card p-1" style={{ borderRadius: 'var(--round-card)' }}>
-              <h2 className="flex items-center gap-1.5 border-b border-line px-1.5 pt-0.5 pb-1">
-                <span aria-hidden className="grid size-5 shrink-0 place-items-center rounded-md bg-paper text-[9px] font-bold" style={{ boxShadow: `inset 0 0 0 1.5px ${first.color}` }}>{initials(first.character)}</span>
-                <span className="max-w-[60%] shrink-0 truncate font-semibold">{first.character}</span>
-                <span className="min-w-0 truncate text-[10px] text-muted">{first.meta || (first.player !== first.character ? first.player : '')}</span>
-                {first.whisper && <span className="tone ml-auto shrink-0 rounded border px-1 text-[9px] font-semibold" style={{ '--tone': 'var(--secret)' } as CSSProperties} title="Whispered: only the roller and the GM see this">Whisper</span>}
-                <time className={`shrink-0 font-num text-[10px] text-muted ${first.whisper ? '' : 'ml-auto'}`}>{clock(first.at)}</time>
-              </h2>
+              <GroupHeading roll={first} who={people.get(person(first))} />
               <ul className="pt-0.5">
                 {group.map((roll) => <RollRow key={roll.id} roll={roll} open={!mini && opened.has(roll.id)} onToggle={() => { if (mini) change({ size: before }); toggle(roll.id); }} tidy={prefs.tidy} showDice={prefs.size === 'cozy'} showText={!prefs.collapse && !mini} />)}
               </ul>

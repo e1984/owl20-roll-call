@@ -1,3 +1,5 @@
+import { cleanWho, whoFrom, type Who } from './who';
+
 /** What a roll is once Beyond20's version has been boiled down to what the log shows. Only this is ever sent to the room. */
 export const KINDS = ['attack', 'damage', 'heal', 'check', 'save', 'initiative', 'death', 'spell', 'feature', 'custom'] as const;
 export type Kind = (typeof KINDS)[number];
@@ -6,7 +8,7 @@ export interface Die { total: number; detail: string; crit?: boolean; fumble?: b
 export interface Damage { type: string; total: number; detail: string; crit?: boolean; heal?: boolean; /** the two-handed (or already hurt) alternative */ alt?: boolean; /** only applies if something else happens */ maybe?: boolean }
 export interface Roll {
   kind: Kind; title: string; character: string;
-  sub?: string; mod?: string; meta?: string; tag?: 'ADV' | 'DIS'; whisper?: boolean;
+  sub?: string; mod?: string; who?: Who; tag?: 'ADV' | 'DIS'; whisper?: boolean;
   dice: Die[]; damage: Damage[]; info: [string, string][]; text?: string;
 }
 /** A roll in the log, stamped with who sent it. Owlbear vouches for the sender, not the message. */
@@ -85,12 +87,10 @@ export function fromBeyond20(data: unknown): Roll | null {
 
   const body = hidden ? '' : req.type === 'chat-message' ? plain(m.html, 4000) : plain(m.description, 4000);
   const extras = hidden ? [] : Object.entries(obj(m.attributes)).slice(0, 10).map(([k, v]) => [plain(k, 40), plain(v, 200)] as [string, string]).filter(([k, v]) => v && v !== 'undefined' && !info.some((i) => i[0] === k));
-  const race = str(who.race, 40).trim(), level = str(who.level, 3), classes = Object.keys(obj(who.classes)).join('/').slice(0, 40);
-  const meta = [level && `Lvl ${level}`, race, classes].filter(Boolean).join(' ');
   const advantage = num(req.advantage);
 
   return clean({
-    kind, title, mod, dice, damage, meta, text: body, info: [...info, ...extras],
+    kind, title, mod, dice, damage, who: whoFrom(who), text: body, info: [...info, ...extras],
     character: hidden ? plain(m.character) || '???' : (typeof m.character === 'string' && plain(m.character)) || plain(who.name),
     sub: !hidden && base && !title.toLowerCase().includes(base.toLowerCase()) ? base[0].toUpperCase() + base.slice(1) : '',
     tag: dice.length > 1 ? ({ 3: 'ADV', 6: 'ADV', 4: 'DIS', 7: 'DIS' } as Record<number, string>)[advantage] : undefined,
@@ -104,10 +104,11 @@ export function clean(data: unknown): Roll | null {
   const title = str(r.title), kind = KINDS.find((k) => k === r.kind);
   if (!title || !kind) return null;
   const flag = (o: Obj, ...keys: string[]) => Object.fromEntries(keys.filter((k) => o[k] === true).map((k) => [k, true]));
+  const who = cleanWho(r.who);
   const some = (key: string, max: number) => (str(r[key], max) ? { [key]: str(r[key], max) } : {});
   return {
     kind, title, character: str(r.character),
-    ...some('sub', 24), ...some('mod', 24), ...some('meta', 90), ...some('text', 4000),
+    ...some('sub', 24), ...some('mod', 24), ...(who && { who }), ...some('text', 4000),
     ...(r.tag === 'ADV' || r.tag === 'DIS' ? { tag: r.tag } : {}), ...flag(r, 'whisper'),
     dice: list(r.dice).slice(0, 12).map(obj).filter((d) => !Number.isNaN(num(d.total))).map((d) => ({ total: num(d.total), detail: str(d.detail, 160), ...flag(d, 'crit', 'fumble', 'dropped') })),
     damage: list(r.damage).slice(0, 24).map(obj).filter((d) => !Number.isNaN(num(d.total))).map((d) => ({ type: str(d.type, 60), total: num(d.total), detail: str(d.detail, 160), ...flag(d, 'crit', 'heal', 'alt', 'maybe') })),
