@@ -1,5 +1,7 @@
 # Roll Call
 
+![Roll Call beside a battle map, in dark and light](art/thumbnail.png)
+
 A compact log of your table's D&D Beyond rolls for [Owlbear Rodeo](https://www.owlbear.rodeo). It takes the place of the Owl20 panel in the room and uses the same browser extensions.
 
 - One row per roll, with the attack and its damage side by side

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+  <defs>
+    <linearGradient id="lg_bezel_gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="38%" stop-color="#FCD34D"/>
+      <stop offset="75%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+    <linearGradient id="lg_ridge_gold" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="55%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#581C87"/>
+    </linearGradient>
+    <linearGradient id="lg_core" x1="0.15" y1="0.1" x2="0.85" y2="0.95">
+      <stop offset="0%" stop-color="#C4B5FD"/>
+      <stop offset="45%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#5B21B6"/>
+    </linearGradient>
+    <linearGradient id="lg_crown_lav" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5F3FF"/>
+      <stop offset="55%" stop-color="#DDD6FE"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="lg_mint_top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D1FAE5"/>
+      <stop offset="55%" stop-color="#6EE7B7"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="lg_left_bright" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DDD6FE"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="lg_left_mid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#5B21B6"/>
+    </linearGradient>
+    <linearGradient id="lg_right_mid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="40%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+    <linearGradient id="lg_right_edge" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#4C1D95"/>
+    </linearGradient>
+    <linearGradient id="lg_bot_mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6D28D9"/>
+      <stop offset="100%" stop-color="#3B0764"/>
+    </linearGradient>
+    <linearGradient id="lg_bot_dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4C1D95"/>
+      <stop offset="100%" stop-color="#260845"/>
+    </linearGradient>
+    <linearGradient id="lg_bot_left" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5B21B6"/>
+      <stop offset="100%" stop-color="#2E1065"/>
+    </linearGradient>
+    <linearGradient id="lg_chime_mint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D1FAE5"/>
+      <stop offset="50%" stop-color="#6EE7B7"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <path fill="#27154A" fill-rule="evenodd" d="M20.99 16.41 L21.26 16.24 L21.66 16.09 L22.07 16.05 L22.48 16.12 L41.62 23.46 L41.82 23.56 L41.99 23.67 L42.3 23.96 L42.52 24.31 L42.59 24.51 L42.64 24.72 L45.82 44.85 L45.84 45.07 L45.84 45.28 L45.74 45.68 L45.54 46.05 L45.41 46.21 L45.24 46.36 L29.41 59.19 L29.23 59.31 L29.04 59.41 L28.64 59.53 L28.22 59.54 L28.02 59.5 L27.81 59.44 L8.78 52.14 L8.58 52.04 L8.41 51.93 L8.1 51.64 L7.88 51.29 L7.81 51.09 L7.76 50.88 L4.58 30.75 L4.56 30.53 L4.56 30.32 L4.66 29.92 L4.86 29.55 L4.99 29.39 L5.16 29.24 Z"/>
+  <path fill="url(#lg_bezel_gold)" fill-rule="evenodd" d="M6.26 30.53 L22.03 17.77 L40.96 25.03 L44.14 45.07 L28.37 57.83 L9.44 50.57 Z"/>
+  <path fill="#27154A" fill-rule="evenodd" d="M8.85 31.52 L22.46 20.5 L38.81 26.78 L41.55 44.08 L27.94 55.1 L11.59 48.82 Z"/>
+  <path fill="url(#lg_ridge_gold)" fill-rule="evenodd" d="M9.23 31.67 L22.52 20.9 L38.5 27.03 L41.17 43.93 L27.88 54.7 L11.9 48.57 Z"/>
+  <path fill="url(#lg_core)" fill-rule="evenodd" d="M18.64 43.11 L23.88 29.46 L33.08 40.82 Z"/>
+  <path fill="url(#lg_mint_top)" fill-rule="evenodd" d="M24.24 27.38 L23.32 21.56 L35.39 26.19 Z"/>
+  <path fill="url(#lg_crown_lav)" fill-rule="evenodd" d="M22.89 27.59 L11.93 29.91 L21.97 21.77 Z"/>
+  <path fill="url(#lg_right_mid)" fill-rule="evenodd" d="M24.98 28.66 L38.2 27.27 L34.09 39.91 Z"/>
+  <path fill="url(#lg_right_edge)" fill-rule="evenodd" d="M35.2 40.91 L38.67 30.25 L40.69 43.02 Z"/>
+  <path fill="url(#lg_left_bright)" fill-rule="evenodd" d="M17.4 42.56 L9.58 31.81 L22.58 29.04 Z"/>
+  <path fill="url(#lg_left_mid)" fill-rule="evenodd" d="M16.65 43.85 L12.08 47.55 L10.05 34.78 Z"/>
+  <path fill="url(#lg_bot_mid)" fill-rule="evenodd" d="M33.22 42.18 L27.82 54.32 L18.93 44.44 Z"/>
+  <path fill="url(#lg_bot_dark)" fill-rule="evenodd" d="M34.71 42.18 L40.21 44.29 L30.16 52.42 Z"/>
+  <path fill="url(#lg_bot_left)" fill-rule="evenodd" d="M17.51 44.9 L25 53.24 L12.93 48.61 Z"/>
+  <path fill="#FFFFFF" fill-rule="evenodd" fill-opacity="0.92" d="M23.54 24.4 L23.63 24.34 L23.74 24.35 L23.82 24.42 L24.81 26.98 L27.33 27.95 L27.42 28.02 L27.45 28.12 L27.42 28.22 L27.33 28.29 L24.81 29.26 L23.83 31.79 L23.77 31.87 L23.67 31.9 L23.57 31.87 L23.5 31.79 L22.53 29.26 L20 28.29 L19.92 28.22 L19.89 28.12 L19.92 28.02 L20 27.95 L22.53 26.98 Z"/>
+  <path fill="#27154A" fill-rule="evenodd" d="M34.25 19.32 L33.81 19.1 L33.32 18.75 L32.89 18.32 L32.53 17.84 L32.25 17.3 L32.06 16.73 L31.96 16.13 L31.95 15.53 L32.04 14.93 L32.22 14.36 L32.49 13.82 L32.84 13.32 L33.27 12.89 L33.59 12.64 L33.85 12.48 L34.39 12.21 L34.86 12.06 L35.27 11.98 L35.76 11.95 L36.06 11.96 L36.47 12.01 L36.95 12.13 L37.88 12.5 L38.51 12.79 L39.61 13.35 L40.86 14.08 L41.88 14.76 L42.5 15.21 L43.04 15.64 L44 16.45 L44.97 17.37 L45.93 18.4 L46.78 19.44 L47.58 20.52 L48.31 21.64 L48.97 22.81 L49.56 24.01 L50.09 25.27 L50.53 26.51 L50.91 27.82 L51.21 29.13 L51.33 29.78 L51.46 30.69 L51.45 31.18 L51.42 31.48 L51.34 31.89 L51.25 32.18 L51.06 32.63 L50.92 32.9 L50.69 33.25 L50.5 33.48 L50.29 33.7 L49.91 34.01 L49.4 34.34 L48.85 34.57 L48.56 34.66 L48.15 34.74 L47.85 34.77 L47.36 34.77 L46.76 34.68 L46.47 34.6 L46.08 34.46 L45.87 34.35 L45.66 34.21 L45.4 33.92 L45.27 33.7 L45.19 33.45 L43.76 24.49 L43.71 24.24 L43.59 23.9 L43.46 23.63 L43.26 23.33 L43.03 23.05 L42.76 22.81 L42.47 22.6 L42.15 22.44 L35.51 19.89 Z"/>
+  <path fill="url(#lg_chime_mint)" fill-rule="evenodd" d="M34.86 18.01 L34.53 17.84 L34.22 17.61 L33.96 17.35 L33.84 17.2 L33.65 16.88 L33.51 16.53 L33.42 16.16 L33.39 15.78 L33.42 15.41 L33.46 15.22 L33.58 14.87 L33.75 14.53 L33.86 14.38 L34.11 14.09 L34.39 13.85 L34.55 13.74 L34.89 13.58 L35.25 13.46 L35.62 13.4 L35.81 13.4 L36.18 13.43 L36.55 13.52 L37.3 13.83 L38.37 14.34 L38.93 14.63 L40.08 15.3 L41.12 16 L42.12 16.76 L43.08 17.57 L43.94 18.39 L44.37 18.84 L45.2 19.79 L45.64 20.33 L46.39 21.34 L47.03 22.34 L47.39 22.94 L47.97 24.05 L48.47 25.13 L48.93 26.3 L49.32 27.49 L49.64 28.71 L49.89 29.94 L50.01 30.75 L50.01 31.12 L49.98 31.31 L49.89 31.68 L49.75 32.02 L49.66 32.19 L49.43 32.49 L49.31 32.63 L49.02 32.87 L48.7 33.07 L48.35 33.21 L47.98 33.3 L47.61 33.33 L47.23 33.3 L46.86 33.21 L46.59 33.1 L45.2 24.31 L45.13 23.95 L44.96 23.43 L44.73 22.93 L44.43 22.47 L44.08 22.05 L43.8 21.79 L43.45 21.52 L43.13 21.31 L42.73 21.11 L36.03 18.53 Z"/>
+  <path fill="#27154A" fill-rule="evenodd" d="M38.94 12.7 L38.6 12.47 L38.17 12.09 L37.81 11.63 L37.52 11.13 L37.31 10.59 L37.21 10.13 L37.17 9.85 L37.17 9.26 L37.2 8.98 L37.29 8.58 L37.48 8.03 L37.76 7.52 L38.11 7.06 L38.45 6.74 L38.67 6.56 L39.17 6.25 L39.7 6.03 L40.27 5.89 L40.67 5.85 L41.14 5.85 L41.54 5.91 L41.99 6.02 L42.58 6.27 L43.87 6.97 L44.53 7.35 L45.71 8.11 L46.98 9.01 L47.58 9.47 L48.66 10.36 L49.78 11.37 L50.87 12.47 L51.87 13.57 L52.81 14.72 L53.71 15.93 L54.53 17.17 L55.25 18.37 L55.61 19.02 L56.3 20.36 L56.93 21.77 L57.47 23.15 L57.94 24.56 L58.16 25.3 L58.5 26.65 L58.6 27.28 L58.6 27.75 L58.55 28.15 L58.45 28.6 L58.35 28.88 L58.18 29.25 L58.04 29.5 L57.77 29.88 L57.57 30.09 L57.28 30.37 L57.05 30.55 L56.65 30.79 L56.39 30.92 L56.01 31.06 L55.73 31.13 L55.44 31.19 L54.98 31.22 L54.69 31.22 L54.29 31.17 L54 31.11 L53.56 30.97 L53.29 30.85 L52.94 30.66 L52.7 30.49 L52.34 30.19 L52.14 29.98 L51.89 29.66 L51.64 29.27 L51.47 28.9 L51.33 28.46 L51.02 27.26 L50.69 26.19 L50.09 24.6 L49.63 23.57 L49.12 22.56 L48.56 21.58 L47.95 20.63 L47.3 19.7 L46.61 18.81 L45.49 17.55 L44.69 16.75 L43.85 15.99 L42.98 15.27 L42.07 14.59 L40.66 13.66 Z"/>
+  <path fill="url(#lg_bezel_gold)" fill-rule="evenodd" d="M40.37 11.83 L39.81 11.54 L39.51 11.35 L39.25 11.11 L38.93 10.7 L38.77 10.38 L38.66 10.04 L38.61 9.52 L38.64 9.16 L38.79 8.66 L38.95 8.34 L39.16 8.06 L39.56 7.71 L39.86 7.53 L40.36 7.35 L40.71 7.3 L41.24 7.32 L41.74 7.47 L43.15 8.23 L44.36 8.96 L45.49 9.72 L46.07 10.14 L47.18 11.01 L48.26 11.94 L49.28 12.92 L50.26 13.94 L51.19 15.02 L52.06 16.13 L52.51 16.75 L53.3 17.93 L54.03 19.15 L54.7 20.4 L55.31 21.68 L55.84 22.93 L56.1 23.65 L56.55 24.99 L56.94 26.36 L57.09 26.99 L57.15 27.34 L57.13 27.87 L56.99 28.38 L56.73 28.84 L56.38 29.23 L55.94 29.53 L55.61 29.66 L55.27 29.75 L54.74 29.77 L54.39 29.72 L53.89 29.53 L53.45 29.24 L53.2 28.99 L52.99 28.71 L52.83 28.39 L52.72 28.06 L52.42 26.87 L52.06 25.72 L51.87 25.16 L51.43 24.04 L50.94 22.94 L50.4 21.87 L49.8 20.83 L49.16 19.82 L48.47 18.84 L47.73 17.89 L46.94 16.99 L46.54 16.55 L45.69 15.7 L44.8 14.89 L43.88 14.13 L42.91 13.41 L42.42 13.07 L41.41 12.42 Z"/>
+</svg>

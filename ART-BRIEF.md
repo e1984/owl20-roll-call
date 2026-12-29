@@ -1,6 +1,6 @@
 # Roll Call: art direction
 
-Roll Call is a small panel inside Owlbear Rodeo, a virtual tabletop for D&D. It shows everyone's dice rolls as they happen. It already works with plain text and stock icons, so **every item here is optional**: send any part of the list and the rest stays as it is.
+Roll Call is a small panel inside Owlbear Rodeo, a virtual tabletop for D&D. It shows everyone's dice rolls as they happen. All the pictures below are in place. This is the brief they follow, for any replacements. **Every item is optional**: send any part of the list and the rest stays as it is.
 
 "Roll Call" is a working name. Please don't draw it into any picture.
 

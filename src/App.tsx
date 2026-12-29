@@ -49,7 +49,7 @@ export function App() {
       <header className="flex shrink-0 items-center gap-2 border-b border-line header-art bg-cover bg-center py-1 pr-1.5 pl-3" style={HEADER_ART}>
         {art.logo ? <img src={art.logo} alt="" className="size-6 shrink-0 object-contain" /> : <Dices size={16} aria-hidden className="shrink-0 text-accent" />}
         <h1 className="truncate font-semibold">{NAME}</h1>
-        <button type="button" aria-expanded={drawer === 'status'} onClick={() => flip('status')} title="Connection and notices" className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line px-2 py-0.5 text-[10px] font-medium ${status.connected ? 'tone' : 'text-muted hover:text-ink'}`} style={{ '--tone': 'var(--good)' } as CSSProperties}>
+        <button type="button" aria-expanded={drawer === 'status'} onClick={() => flip('status')} title="Connection and notices" className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line px-2 py-0.5 text-[10px] font-medium ${status.connected ? 'tone' : 'bg-paper text-muted hover:text-ink'}`} style={{ '--tone': 'var(--good)' } as CSSProperties}>
           <span className="size-1.5 rounded-full bg-current" />{status.connected ? 'Live' : 'Listening'}
           {notices.length > 0 && <span className="text-secret" aria-label={`${notices.length} notices`}>{notices.length}</span>}
         </button>
