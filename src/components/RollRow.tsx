@@ -1,6 +1,9 @@
 import type { CSSProperties } from 'react';
 import { art, kindArt } from '../art';
-import { pills, splitTiebreak, type Die, type Entry } from '../rolls';
+import { pills, splitTiebreak, type Die, type Entry, type Kind } from '../rolls';
+
+/** Icon colors, from art/skin.css. Everything else stays muted. */
+const TINT: Partial<Record<Kind, string>> = { attack: 'bad', damage: 'bad', death: 'bad', heal: 'good', spell: 'accent', feature: 'accent' };
 
 const tone = (name: 'good' | 'bad' | 'secret' | 'accent') => ({ '--tone': `var(--${name})` }) as CSSProperties;
 const mask = (url: string): CSSProperties => ({ maskImage: `url("${url}")`, maskSize: 'contain', maskRepeat: 'no-repeat', maskPosition: 'center' });
@@ -30,7 +33,7 @@ export function RollRow({ roll, open, onToggle, tidy, showDice, showText }: { ro
   return (
     <li className="arrive hover:bg-hover" style={{ borderRadius: 'var(--round-row)' }}>
       <button type="button" aria-expanded={open} onClick={onToggle} title={open ? 'Hide details' : 'Show dice and details'} className="flex min-h-8 w-full items-center gap-2 px-2 py-1 text-left" style={{ borderRadius: 'inherit' }}>
-        {icon && <span aria-hidden className="size-4 shrink-0 bg-muted" style={mask(icon)} />}
+        {icon && <span aria-hidden className="size-4 shrink-0" style={{ ...mask(icon), background: `var(--${TINT[roll.kind] ?? 'muted'})` }} />}
         <span className="min-w-0 flex-1">
           <span className="flex items-baseline gap-1.5">
             <span className="truncate font-medium" title={roll.title}>{roll.title}</span>

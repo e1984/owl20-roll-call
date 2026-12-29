@@ -31,6 +31,8 @@ Please avoid owls, the number 20 as a logo, and D&D's own dragon ampersand. Thos
 
 ### The ten roll icons
 
+The app tints them: attack, damage and death in the "bad" color, heal in "good", spell and feature in the accent, and the rest gray.
+
 They sit at the start of each row. A mixed set looks unfinished, so these are best sent as all ten or none.
 
 | File | Used for | Idea |
