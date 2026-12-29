@@ -1,0 +1,35 @@
+/*
+  The look of the whole panel. Change a value here and everything that uses it follows.
+  The --owlbear-* values come from each viewer's own Owlbear theme. Swap one for a hex code to use a fixed color instead.
+*/
+:root {
+  --paper: var(--owlbear-paper, #1e202b);
+  --text: var(--owlbear-text, #eef0f6);
+  --muted: var(--owlbear-muted, #a9aec0);
+  --accent: var(--owlbear-accent, #9b8afb);
+
+  --card: color-mix(in srgb, var(--text) 6%, var(--paper));   /* group cards and drawers */
+  --line: color-mix(in srgb, var(--text) 13%, transparent);   /* borders and dividers */
+  --hover: color-mix(in srgb, var(--text) 7%, transparent);
+  --result: rgb(0 0 0 / 0.22);                                /* behind an ordinary total */
+
+  --good: #6ee7b7;    /* natural 20, healing, connected */
+  --bad: #fda4af;     /* natural 1, damage */
+  --secret: #fcd34d;  /* whispers, notices */
+  --tint: 16%;        /* how strongly those three color their backgrounds */
+
+  --font: 'Inter', system-ui, sans-serif;
+  --font-numbers: 'JetBrains Mono', ui-monospace, monospace;
+  --round-card: 12px;
+  --round-row: 8px;
+  --round-pill: 6px;
+}
+
+/* Light theme: the same jobs, dark enough to read on a pale panel */
+:root[data-mode='light'] {
+  --result: rgb(0 0 0 / 0.05);
+  --good: #04684c;
+  --bad: #b01236;
+  --secret: #854305;
+  --tint: 12%;
+}

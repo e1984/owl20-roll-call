@@ -1,0 +1,64 @@
+<!doctype html><meta charset="utf-8"><title>Stand-in Owlbear room, as one person sees it</title>
+<style>body{margin:0;background:#4a5568 radial-gradient(#0003 1px,transparent 1px) 0 0/24px 24px}iframe{border:0;position:absolute;left:12px;top:12px;border-radius:14px;box-shadow:0 12px 36px #0009}iframe.bg{display:none}</style>
+<script>
+// Speaks the SDK's postMessage protocol for one player. The test passes room messages between two of these pages.
+const q = new URLSearchParams(location.search), EXT = q.get('ext');
+const me = JSON.parse(q.get('me')), others = JSON.parse(q.get('others'));
+const dark = { mode: 'DARK', primary: { main: '#bb99ff', light: '#c8adff', dark: '#826bb2', contrastText: '#000' }, secondary: {}, background: { default: '#1e2231', paper: '#222639' }, text: { primary: '#fff', secondary: 'rgba(255, 255, 255, 0.7)', disabled: 'rgba(255, 255, 255, 0.5)' } };
+const light = { mode: 'LIGHT', primary: { main: '#9966ff', light: '#ad84ff', dark: '#6b47b2', contrastText: '#fff' }, secondary: {}, background: { default: '#dde1ee', paper: '#f1f3f9' }, text: { primary: 'rgba(0, 0, 0, 0.87)', secondary: 'rgba(0, 0, 0, 0.6)', disabled: 'rgba(0, 0, 0, 0.38)' } };
+const room = window.room = { metadata: JSON.parse(sessionStorage.room ?? '{}'), badge: undefined, open: true, sent: [], theme: dark };
+const frames = [], ref = btoa(`${location.origin} room1`);
+const post = (f, id, data) => f.win.postMessage({ id, data: structuredClone(data) }, new URL(EXT).origin);
+const emit = (sub, id, data) => frames.filter((f) => f.subs.has(sub)).forEach((f) => post(f, id, data));
+const player = (c) => ({ ...c, syncView: false, metadata: {}, selection: [] });
+window.arrive = (channel, data, connectionId) => emit('b:' + channel, `OBR_BROADCAST_MESSAGE_${channel}`, { data, connectionId });
+window.metadata = (m) => { Object.assign(room.metadata, m); sessionStorage.room = JSON.stringify(room.metadata); emit('OBR_ROOM_METADATA_SUBSCRIBE', 'OBR_ROOM_METADATA_EVENT_CHANGE', { metadata: room.metadata }); };
+window.setTheme = (mode) => { room.theme = mode === 'LIGHT' ? light : dark; emit('OBR_THEME_SUBSCRIBE', 'OBR_THEME_EVENT_CHANGE', { theme: room.theme }); };
+window.setRole = (role) => { me.role = role; emit('OBR_PLAYER_SUBSCRIBE', 'OBR_PLAYER_EVENT_CHANGE', { player: player(me) }); };
+window.setOpen = (open) => { room.open = open; pop.style.visibility = open ? '' : 'hidden'; emit('OBR_ACTION_IS_OPEN_SUBSCRIBE', 'OBR_ACTION_IS_OPEN_EVENT_CHANGE', { isOpen: open }); };
+let pop;
+const api = {
+  OBR_PLAYER_GET_CONNECTION_ID: () => ({ connectionId: me.connectionId }), OBR_PLAYER_GET_ROLE: () => ({ role: me.role }), OBR_PLAYER_GET_NAME: () => ({ name: me.name }), OBR_PLAYER_GET_COLOR: () => ({ color: me.color }),
+  OBR_PARTY_GET_PLAYERS: () => ({ players: others.map(player) }),
+  OBR_THEME_GET_THEME: () => ({ theme: room.theme }),
+  OBR_ROOM_GET_METADATA: () => ({ metadata: room.metadata }),
+  OBR_ROOM_SET_METADATA: ({ update }) => { window.metadata(update); window.relay('metadata', update); return {}; },
+  OBR_ACTION_GET_IS_OPEN: () => ({ isOpen: room.open }),
+  OBR_ACTION_SET_WIDTH: ({ width }) => (pop.style.width = width + 'px', {}), OBR_ACTION_SET_HEIGHT: ({ height }) => (pop.style.height = height + 'px', {}),
+  OBR_ACTION_SET_BADGE_TEXT: ({ badgeText }) => ((room.badge = badgeText), {}),
+  OBR_BROADCAST_SEND_MESSAGE: ({ channel, data, options }) => {
+    if (new TextEncoder().encode(JSON.stringify(data)).length > 16000) throw new Error('message over 16KB');
+    const to = options?.destination ?? 'REMOTE';
+    room.sent.push({ channel, data, to });
+    if (to !== 'REMOTE') window.arrive(channel, data, me.connectionId);
+    if (to !== 'LOCAL') window.relay('broadcast', { channel, data, connectionId: me.connectionId });
+    return {};
+  },
+};
+addEventListener('message', (e) => {
+  const f = frames.find((x) => x.win === e.source);
+  if (!f) return;
+  const { id, data, nonce } = e.data;
+  if (id === 'OBR_BROADCAST_SUBSCRIBE') return f.subs.add('b:' + data.channel);
+  if (id.includes('UNSUBSCRIBE')) return;
+  if (id.endsWith('_SUBSCRIBE')) return f.subs.add(id);
+  if (!api[id]) return console.error('UNHANDLED ' + id);
+  // A little slow, like the real thing, but always in order
+  f.last = (f.last ?? Promise.resolve()).then(() => new Promise((r) => setTimeout(r, Math.random() * 8))).then(() => {
+    try { post(f, `${id}_RESPONSE${nonce}`, api[id](data)); } catch (err) { console.error(err.message); post(f, `${id}_ERROR${nonce}`, { message: err.message }); }
+  });
+});
+window.addFrame = (kind, path, late = 0) => {
+  const el = document.createElement('iframe');
+  el.className = kind; el.name = kind;
+  const f = { subs: new Set() };
+  const u = new URL(EXT + path); u.searchParams.set('obrref', ref); el.src = u;
+  el.style.width = '324px'; el.style.height = '420px';
+  el.onload = () => setTimeout(() => post(f, 'OBR_READY', { ref: 'r', userId: me.id }), late);
+  // The Owl20 extension only notices frames added directly, so some may be wrapped where it can't see them
+  if (window.wrapped?.includes(kind)) { const d = document.createElement('div'); d.append(el); document.body.append(d); } else document.body.append(el);
+  f.win = el.contentWindow; frames.push(f);
+  return el;
+};
+window.start = (late) => { addFrame('bg', '/background.html', late); pop = addFrame('pop', '/index.html'); };
+</script><body></body>
